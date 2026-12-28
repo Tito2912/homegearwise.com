@@ -172,6 +172,13 @@
     window.gtag('consent', 'update', {
       analytics_storage: granted ? 'granted' : 'denied',
     });
+    if (granted && !window.__hgw_ga_loaded) {
+      window.__hgw_ga_loaded = true;
+      var ga = document.createElement('script');
+      ga.async = true;
+      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-8HEW34FCM7';
+      document.head.appendChild(ga);
+    }
   }
 
   function safeText(input, maxLen) {
@@ -296,7 +303,7 @@
         '<div class="muted" data-cookie-text></div>' +
         '</div>' +
         '<div class="cookie-actions">' +
-        '<button type="button" class="btn-secondary" data-cookie-action="reject"></button>' +
+        '<button type="button" data-cookie-action="reject"></button>' +
         '<button type="button" class="btn-secondary" data-cookie-action="customize"></button>' +
         '<button type="button" data-cookie-action="accept"></button>' +
         '</div>' +
