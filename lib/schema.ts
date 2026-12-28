@@ -180,7 +180,7 @@ const COMPARISON_PRODUCTS: Record<string, { name: string; brand: string; image: 
   robot_vacuum_mop: [
     { name: 'iRobot Roomba Plus 405 Combo robot + AutoWash dock', brand: 'iRobot', image: '/images/irobotroombaplus405-4.jpg', url: 'https://amzn.to/4qLSUiR' },
     { name: 'Shark PowerDetect 2-in-1 Robot Vacuum and Mop (NeverTouch Pro Base)', brand: 'Shark', image: '/images/sharkrobotvacuum-7.jpg', url: 'https://amzn.to/3LI7Cby' },
-    { name: 'Roborock Qrevo 35A Robot Vacuum and Mop', brand: 'Roborock', image: '/images/roborock-qv-35a-6.jpg', url: 'https://amzn.to/roborock' },
+    { name: 'Roborock Qrevo 35A Robot Vacuum and Mop', brand: 'Roborock', image: '/images/roborock-qv-35a-6.jpg', url: 'https://amzn.to/3Or0yAV' },
   ],
 };
 
