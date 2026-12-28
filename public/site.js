@@ -1,5 +1,12 @@
+// Mesure Google : refus par défaut ; gtag.js n'est chargé qu'après accord (updateGa4Consent)
+window.dataLayer = window.dataLayer || [];
+window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+window.gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+window.gtag('js', new Date());
+window.gtag('config', 'G-8HEW34FCM7');
+
 (function () {
-  var GA4_ID = 'G-8HEW34FCM7'; // kept for affiliate event calls only — script loaded via layout.tsx
+  var GA4_ID = 'G-8HEW34FCM7'; // pour les événements de clic affilié
   var CONSENT_KEY = 'hpl_consent_v1';
 
   function getLangFromPathname(pathname) {

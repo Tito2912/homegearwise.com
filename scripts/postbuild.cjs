@@ -8,6 +8,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 
 const OUT_DIR = path.resolve(__dirname, '..', 'out');
 
@@ -30,8 +31,22 @@ function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full);
-    else if (entry.name.endsWith('.html')) patchLang(full);
+    else if (entry.name.endsWith('.html')) { patchLang(full); addCsp(full); }
   }
+}
+
+// Règle de sécurité par page : seuls les scripts intégrés présents à la construction sont autorisés, par empreinte.
+function addCsp(filePath) {
+  const html = fs.readFileSync(filePath, 'utf8');
+  const hashes = new Set();
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+    if (/\bsrc=/.test(m[1]) || /type="application\/(ld\+)?json"/.test(m[1]) || !m[2]) continue;
+    hashes.add("'sha256-" + crypto.createHash('sha256').update(m[2], 'utf8').digest('base64') + "'");
+  }
+  const charset = html.match(/<meta charset="utf-8"\s*\/?>/i);
+  if (!charset || html.indexOf(charset[0]) > html.indexOf('<script')) throw new Error('postbuild: charset introuvable avant les scripts dans ' + filePath);
+  const csp = "script-src 'self' " + [...hashes].join(' ') + ' https://www.googletagmanager.com';
+  fs.writeFileSync(filePath, html.replace(charset[0], () => charset[0] + '<meta http-equiv="Content-Security-Policy" content="' + csp + '"/>'), 'utf8');
 }
 
 walk(OUT_DIR);

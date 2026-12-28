@@ -60,12 +60,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <LangHtmlUpdater />
         <a href="#main-content" className="skip-to-content">Skip to content</a>
-        {/* GA4 Consent Mode v2 — refus par défaut ; site.js charge gtag.js après accord */}
-        <Script
-          id="ga4-consent-defaults"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});gtag('js',new Date());gtag('config','G-8HEW34FCM7');` }}
-        />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }} />
         <SiteHeader />
