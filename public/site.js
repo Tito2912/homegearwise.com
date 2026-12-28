@@ -767,6 +767,9 @@ window.gtag('config', 'G-8HEW34FCM7');
   function normalizeSearchText(input) {
     return String(input || '')
       .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\u00df/g, 'ss')
       .replace(/[^a-z0-9]+/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
